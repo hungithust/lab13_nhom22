@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+<<<<<<< HEAD
 import os
+=======
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41
 import time
 from dataclasses import dataclass
 
@@ -39,6 +42,7 @@ class LabAgent:
         langfuse_context.update_current_trace(
             user_id=hash_user_id(user_id),
             session_id=session_id,
+<<<<<<< HEAD
             tags=["lab", feature, self.model, os.getenv("APP_ENV", "dev")],
         )
         langfuse_context.update_current_observation(
@@ -48,6 +52,12 @@ class LabAgent:
                 "model": self.model,
                 "env": os.getenv("APP_ENV", "dev")
             },
+=======
+            tags=["lab", feature, self.model],
+        )
+        langfuse_context.update_current_observation(
+            metadata={"doc_count": len(docs), "query_preview": summarize_text(message)},
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41
             usage_details={"input": response.usage.input_tokens, "output": response.usage.output_tokens},
         )
 

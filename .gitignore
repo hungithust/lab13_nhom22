@@ -7,4 +7,7 @@ data/audit.jsonl
 .env
 .pytest_cache/
 .antigravity/
+<<<<<<< HEAD
 venv
+=======
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41

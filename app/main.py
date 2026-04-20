@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
+=======
+from __future__ import annotations
+
+import os
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -45,8 +51,19 @@ async def metrics() -> dict:
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: Request, body: ChatRequest) -> ChatResponse:
+<<<<<<< HEAD
     # TODO: Enrich logs with request context (user_id_hash, session_id, feature, model, env)
     # bind_contextvars(...)
+=======
+    # Enrich logs with request context (user_id_hash, session_id, feature, model, env)
+    bind_contextvars(
+        user_id_hash=hash_user_id(body.user_id),
+        session_id=body.session_id,
+        feature=body.feature,
+        model=agent.model,
+        env=os.getenv("APP_ENV", "dev"),
+    )
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41
     
     log.info(
         "request_received",

@@ -42,8 +42,13 @@ def configure_logging() -> None:
             merge_contextvars,
             structlog.processors.add_log_level,
             structlog.processors.TimeStamper(fmt="iso", utc=True, key="ts"),
+<<<<<<< HEAD
             # TODO: Register your PII scrubbing processor here
             # scrub_event,
+=======
+            # PII scrubbing processor (sanitizes all log payloads)
+            scrub_event,
+>>>>>>> b697bba4222d713efe7666c5de64cad16479fa41
             structlog.processors.StackInfoRenderer(),
             structlog.processors.format_exc_info,
             JsonlFileProcessor(),
