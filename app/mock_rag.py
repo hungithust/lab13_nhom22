@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import time
-
 from .incidents import STATE
 
 CORPUS = {
@@ -12,6 +10,7 @@ CORPUS = {
 
 
 def retrieve(message: str) -> list[str]:
+    import time
     if STATE["tool_fail"]:
         raise RuntimeError("Vector store timeout")
     if STATE["rag_slow"]:
